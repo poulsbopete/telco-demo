@@ -31,3 +31,11 @@ dist-ssr
 .env.local
 .env.otel-elastic
 .env.vercel*
+
+# Secrets / local env (never commit)
+.env
+.env.*
+!.env.example
+!.env*.example
+*.env.backup*
+.env.vercel*
