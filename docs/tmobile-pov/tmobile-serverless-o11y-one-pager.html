@@ -95,12 +95,12 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.22in;
+      gap: 0.2in;
     }
 
     .graphic {
       width: 100%;
-      height: 1.55in;
+      height: 1.45in;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid #e0e4ea;
@@ -125,6 +125,17 @@
       margin: 0;
       color: var(--ink);
     }
+
+    .diff-callout {
+      background: var(--developer-blue);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--light-teal);
+    }
+    .diff-callout .section-label { color: var(--light-teal); margin-bottom: 6px; }
+    .diff-callout h2 { color: var(--white); margin-bottom: 6px; font-size: 15px; }
+    .diff-callout p { color: rgba(255,255,255,.92); font-size: 12.5px; }
 
     .grid-3 {
       display: grid;
@@ -174,13 +185,13 @@
       padding: 12px 14px;
     }
     .panel.ask {
-      background: var(--developer-blue);
+      background: var(--elastic-blue);
       color: var(--white);
       border: none;
     }
     .panel.ask h2 { color: var(--white); }
     .panel.ask p, .panel.ask li { color: rgba(255,255,255,.92); }
-    .panel.ask .section-label { color: var(--light-teal); }
+    .panel.ask .section-label { color: var(--yellow); }
     .panel ul {
       margin: 8px 0 0;
       padding: 0;
@@ -199,7 +210,7 @@
       left: 0;
       color: var(--elastic-blue);
     }
-    .panel.ask li::before { color: var(--light-teal); }
+    .panel.ask li::before { color: var(--yellow); }
 
     .footer {
       background: var(--elastic-blue);
@@ -225,9 +236,9 @@
       <p class="eyebrow">T-Mobile · Point of View · Confidential</p>
       <h1>All Serverless. Keep the data. Get the AI.</h1>
       <p class="sub">
-        A non-threatening path for Henry, Neil, and JT: leave Erickson experiments where they are,
-        federate reads with ES|QL, and put NightShift + AlertZero on a Serverless Observability project
-        so AI incident analysis lands without another platform science project.
+        Not another observability estate — a federated-read path: leave lakehouse and wholesale
+        experiments where they are, query them with ES|QL, and put NightShift + AlertZero on a
+        Serverless Observability project so AI incident analysis lands without a me-too platform swap.
       </p>
       <div class="badges">
         <span class="badge">Federated reads</span>
@@ -244,13 +255,14 @@
         alt="Federated sources to Serverless Observability with NightShift and AlertZero"
       />
 
-      <section>
-        <p class="section-label">The shift</p>
-        <h2>Stop moving data. Start analyzing incidents.</h2>
+      <section class="diff-callout">
+        <p class="section-label">The differentiator</p>
+        <h2>We win on read federation + AI on Serverless — not on “also do dashboards.”</h2>
         <p>
-          Conversations around S3 / Parquet / “date federation” keep collapsing into write-path science experiments.
-          The productive move is <strong>read federation</strong>: keep Snowflake, JSON, Parquet, and partner feeds in place;
-          query them with ES|QL; run AI analysis where NightShift already owns the incident narrative.
+          Classic stacks compete on ingest, dashboards, and alert volume. Elastic’s wedge is different:
+          <strong>query data where it already lives</strong> (S3/Parquet, Snowflake, JSON), then run
+          <strong>AI incident narrative in NightShift</strong> and <strong>noise cut with AlertZero</strong>
+          inside one Serverless Observability boundary. That is not a me-too APM/log rip-and-replace.
         </p>
       </section>
 
@@ -262,7 +274,7 @@
             <ul>
               <li>S3 / Parquet, Snowflake, JSON stay put</li>
               <li>ES|QL for reads — not forced re-platforming</li>
-              <li>Erickson Wholesale experiments continue offline</li>
+              <li>Wholesale / lab experiments continue offline</li>
             </ul>
           </div>
           <div class="card">
@@ -286,23 +298,23 @@
 
       <section class="two-col">
         <div class="panel">
-          <p class="section-label">Why this is safe</p>
-          <h2>Non-threatening by design</h2>
+          <p class="section-label">Why this is not me-too</p>
+          <h2>Architecture wedge, not feature parity</h2>
           <ul>
-            <li>Does not ask teams to abandon Erickson / Wholesale pilots</li>
+            <li>Differentiator = federated <em>reads</em> + Serverless AI — not another write-path science experiment</li>
             <li>Does not require a hot mirror of every lakehouse table</li>
-            <li>Works alongside Splunk or Datadog where political cover helps “get anything across the line”</li>
-            <li>Sets up a New Year tech summit with competing paths — measured on outcomes, not ideology</li>
+            <li>Existing lab / wholesale pilots stay; we add the AI analysis path they cannot get from a dashboard clone</li>
+            <li>New Year tech summit: compete on NightShift incident outcomes, not ideology</li>
           </ul>
         </div>
         <div class="panel ask">
           <p class="section-label">Meeting ask</p>
-          <h2>30 minutes with Henry, Neil &amp; JT</h2>
+          <h2>30-minute working session</h2>
           <ul>
             <li>Align on federated-read POV vs. write-path experiments</li>
-            <li>Confirm Serverless O11y + NightShift + AlertZero as the default AI path</li>
+            <li>Confirm Serverless O11y + NightShift + AlertZero as the AI path</li>
             <li>Agree owners for a New Year tech summit</li>
-            <li>Decide what “done” looks like for first NightShift AI incident win</li>
+            <li>Define “done” for the first NightShift AI incident win</li>
           </ul>
         </div>
       </section>
