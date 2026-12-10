@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T-Mobile · Serverless Observability Point of View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --elastic-blue: #0B64DD;
+      --light-teal: #48EFCF;
+      --light-poppy: #FF957D;
+      --yellow: #FEC514;
+      --developer-blue: #101C3F;
+      --dark-ink: #1C1E23;
+      --ink: #343741;
+      --light-grey: #F5F7FA;
+      --white: #FFFFFF;
+    }
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--dark-ink);
+      background: #e5e5e5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto 32px;
+      background: var(--white);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 24px rgba(0,0,0,.15);
+      display: flex;
+      flex-direction: column;
+    }
+    @media print {
+      body { background: none; }
+      .page { margin: 0; box-shadow: none; break-after: page; }
+    }
+
+    .hero {
+      background: var(--elastic-blue);
+      color: var(--white);
+      padding: 0.42in 0.55in 0.38in;
+      position: relative;
+    }
+    .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin: 0 0 10px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0 0 10px;
+      max-width: 6.4in;
+    }
+    .hero .sub {
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 6.6in;
+      margin: 0;
+      opacity: 0.95;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.28);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .body {
+      padding: 0.32in 0.55in 0.28in;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22in;
+    }
+
+    .graphic {
+      width: 100%;
+      height: 1.55in;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #e0e4ea;
+    }
+
+    .section-label {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--elastic-blue);
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .card {
+      background: var(--light-grey);
+      border-radius: 10px;
+      padding: 12px 13px 13px;
+      border-top: 3px solid var(--light-teal);
+    }
+    .card h3 {
+      font-size: 13px;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .card li {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding-left: 0.85em;
+      position: relative;
+      margin-bottom: 4px;
+    }
+    .card li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--elastic-blue);
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+    }
+    .panel {
+      border: 1px solid #e0e4ea;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .panel.ask {
+      background: var(--developer-blue);
+      color: var(--white);
+      border: none;
+    }
+    .panel.ask h2 { color: var(--white); }
+    .panel.ask p, .panel.ask li { color: rgba(255,255,255,.92); }
+    .panel.ask .section-label { color: var(--light-teal); }
+    .panel ul {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .panel li {
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+      padding-left: 0.9em;
+      position: relative;
+    }
+    .panel li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--elastic-blue);
+    }
+    .panel.ask li::before { color: var(--light-teal); }
+
+    .footer {
+      background: var(--elastic-blue);
+      color: var(--white);
+      padding: 0.22in 0.55in;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: auto;
+    }
+    .footer p {
+      color: rgba(255,255,255,.92);
+      font-size: 11px;
+      margin: 0;
+    }
+    .footer strong { color: var(--white); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">T-Mobile · Point of View · Confidential</p>
+      <h1>All Serverless. Keep the data. Get the AI.</h1>
+      <p class="sub">
+        A non-threatening path for Henry, Neil, and JT: leave Erickson experiments where they are,
+        federate reads with ES|QL, and put NightShift + AlertZero on a Serverless Observability project
+        so AI incident analysis lands without another platform science project.
+      </p>
+      <div class="badges">
+        <span class="badge">Federated reads</span>
+        <span class="badge">Serverless O11y</span>
+        <span class="badge">NightShift</span>
+        <span class="badge">AlertZero</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <img
+        class="graphic"
+        src="tmobile-serverless-o11y-pov-graphic.jpg"
+        alt="Federated sources to Serverless Observability with NightShift and AlertZero"
+      />
+
+      <section>
+        <p class="section-label">The shift</p>
+        <h2>Stop moving data. Start analyzing incidents.</h2>
+        <p>
+          Conversations around S3 / Parquet / “date federation” keep collapsing into write-path science experiments.
+          The productive move is <strong>read federation</strong>: keep Snowflake, JSON, Parquet, and partner feeds in place;
+          query them with ES|QL; run AI analysis where NightShift already owns the incident narrative.
+        </p>
+      </section>
+
+      <section>
+        <p class="section-label">Proposed architecture</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1 · Federated sources</h3>
+            <ul>
+              <li>S3 / Parquet, Snowflake, JSON stay put</li>
+              <li>ES|QL for reads — not forced re-platforming</li>
+              <li>Erickson Wholesale experiments continue offline</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2 · Serverless O11y + NightShift</h3>
+            <ul>
+              <li>One Serverless Observability project</li>
+              <li>NightShift as the AI incident workspace</li>
+              <li>Correlate gateway, care, and QoE signals live</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>3 · AlertZero</h3>
+            <ul>
+              <li>Cut alert noise before tickets pile up</li>
+              <li>Promote actionable anomalies to NightShift</li>
+              <li>Same Serverless boundary — no new estate</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <p class="section-label">Why this is safe</p>
+          <h2>Non-threatening by design</h2>
+          <ul>
+            <li>Does not ask teams to abandon Erickson / Wholesale pilots</li>
+            <li>Does not require a hot mirror of every lakehouse table</li>
+            <li>Works alongside Splunk or Datadog where political cover helps “get anything across the line”</li>
+            <li>Sets up a New Year tech summit with competing paths — measured on outcomes, not ideology</li>
+          </ul>
+        </div>
+        <div class="panel ask">
+          <p class="section-label">Meeting ask</p>
+          <h2>30 minutes with Henry, Neil &amp; JT</h2>
+          <ul>
+            <li>Align on federated-read POV vs. write-path experiments</li>
+            <li>Confirm Serverless O11y + NightShift + AlertZero as the default AI path</li>
+            <li>Agree owners for a New Year tech summit</li>
+            <li>Decide what “done” looks like for first NightShift AI incident win</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p><strong>Ask:</strong> Schedule working session · review this POV · pick summit date</p>
+      <p>Elastic · Telco / CSP · Internal enablement</p>
+    </footer>
+  </div>
+</body>
+</html>
